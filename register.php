@@ -1,41 +1,49 @@
 <?php
 session_start();
+require_once 'db_connect.php';
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    header('Location: register.php');
-    exit;
-}
-
-// Establish connection to the database
-$con = mysqli_connect('localhost', 'root', '', 'signupdata'); 
-
-// Check if connection is successful
-if (!$con) {
-    echo "Connection failed: " . mysqli_connect_error();
+    header('Location: register.html'); // Redirect to HTML form if accessed directly
     exit;
 }
 
 // Retrieve form data
-$username = $_POST['email'];
-$password = $_POST['password'];
-$name = $_POST['name'];
-$address = $_POST['address'];
-$number = $_POST['number'];
+$email = $_POST['email'] ?? '';
+$password = $_POST['password'] ?? '';
+$name = $_POST['name'] ?? '';
+$address = $_POST['address'] ?? '';
+$number = $_POST['number'] ?? '';
 
-// Check if the user already exists in the database
-$query = "SELECT * FROM userdata WHERE mail = '$username'";
-$result = mysqli_query($con, $query);
+// Basic validation
+if (empty($email) || empty($password) || empty($name)) {
+    echo "Please fill in all required fields.";
+    exit;
+}
 
-if (mysqli_num_rows($result) > 0) {
+// Check if the user already exists
+$stmt = $conn->prepare("SELECT id FROM users WHERE email = ?");
+$stmt->bind_param("s", $email);
+$stmt->execute();
+$stmt->store_result();
+
+if ($stmt->num_rows > 0) {
     echo "User already exists";
 } else {
-    // Insert user data into the database
-    $insert_query = "INSERT INTO userdata (mail, password, name, address, number) VALUES ('$username', '$password', '$name', '$address', '$number')";
+    // Hash the password
+    $hashed_password = password_hash($password, PASSWORD_DEFAULT);
 
-    if (mysqli_query($con, $insert_query)) {
-        echo "Registration successful";
+    // Insert user data
+    $insert_stmt = $conn->prepare("INSERT INTO users (email, password, name, address, number) VALUES (?, ?, ?, ?, ?)");
+    $insert_stmt->bind_param("sssss", $email, $hashed_password, $name, $address, $number);
+
+    if ($insert_stmt->execute()) {
+        echo "Registration successful! <a href='login.html'>Login here</a>";
     } else {
-        echo "Error: " . $insert_query . "<br>" . mysqli_error($con);
+        echo "Error: " . $insert_stmt->error;
     }
+    $insert_stmt->close();
 }
-mysqli_close($con);
+
+$stmt->close();
+$conn->close();
+?>

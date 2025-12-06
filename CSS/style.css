@@ -1,260 +1,246 @@
 @import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
 
+:root {
+    --primary-color: #355E3B;
+    --secondary-color: #78c850;
+    --hover-color: #3baf36;
+    --bg-color: #f0f0f0;
+    --white: #ffffff;
+    --text-color: #333;
+}
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
     font-family: "Poppins", sans-serif;
-    font-weight: 400;
-    font-style: normal;
 }
 
 body {
-    background-color: #f0f0f0;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
 }
+
+/* Navbar */
 .navbar {
-    background-color: #355E3B;
-    padding: 20px 40px;
-    color: #fff;
+    background-color: var(--primary-color);
+    padding: 15px 5%;
+    color: var(--white);
     display: flex;
     justify-content: space-between;
     align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
 }
 
 .navbar .img-container {
-    display: inline-block;
-    height: 20px; 
-    width: 20px; 
+    height: 40px;
+    width: 40px;
 }
 
 .navbar .img-container img {
-    height: 100%; 
-    width: 100%; 
+    height: 100%;
+    width: 100%;
+    object-fit: contain;
 }
 
-.navbar .nav-buttons {
-    display: inline-block;
-}
-
-.navbar ul {
-    list-style-type: none;
+.navbar .nav-buttons ul {
+    list-style: none;
+    display: flex;
+    gap: 20px;
 }
 
 .navbar ul li {
-    display: inline-block;
     position: relative;
 }
 
 .navbar ul li a {
-    display: block;
-    color: #fff;
+    color: var(--white);
     text-decoration: none;
-    padding: 15px 25px;
-    font-size: 18px;
-    transition: background-color 0.3s, transform 0.2s;
+    padding: 10px 15px;
+    font-size: 16px;
+    transition: all 0.3s ease;
     border-radius: 5px;
+    display: block;
 }
 
-.navbar ul li:hover a {
-    background-color: rgba(27, 24, 24, 0.2);
-    transform: translateY(-3px);
+.navbar ul li:hover > a {
+    background-color: rgba(255, 255, 255, 0.1);
+    transform: translateY(-2px);
 }
 
-.navbar ul li:hover a:hover {
-    background-color: rgba(225, 225, 225, 0.2);
-    transform: translateY(-3px);
-}
-
+/* Dropdown */
 .dropdown-list {
     display: none;
     position: absolute;
-    top: calc(100% + 10px);
+    top: 100%;
     left: 0;
-    background-color: #355E3B;
+    background-color: var(--primary-color);
     box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
     z-index: 1;
     border-radius: 5px;
-    overflow: hidden;
+    min-width: 150px;
+    padding: 10px 0;
 }
 
 .navbar ul li:hover .dropdown-list {
     display: block;
+    animation: fadeIn 0.3s ease;
 }
 
 .dropdown-list a {
-    display: block;
-    color: #fff;
-    text-decoration: none;
     padding: 10px 20px;
+    font-size: 14px;
 }
 
 .dropdown-list a:hover {
     background-color: rgba(255, 255, 255, 0.2);
 }
 
-.image p {
-    position: absolute;
-    top: 50%;
-    left: 10%;
-    transform: translateY(-50%);
-    max-width: 30%;
-    padding: 20px;
-    font-size: 18px;
-    color: #fff;
-    background-color: rgba(0, 0, 0, 0.5);
-    border-radius: 10px;
+/* Hero Section */
+section {
+    position: relative;
 }
 
 .image {
     position: relative;
     width: 100%;
-    height: auto;
-    opacity: 0;
-    animation: fadeIn 1s ease forwards;
-}
-
-.image h1 {
-    position: absolute;
-    top: 10%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    font-size: 24px;
-    color: #fff;
-    background-color: rgba(0, 0, 0, 0.5);
-    padding: 10px 20px;
-    border-radius: 10px;
-    z-index: 1;
+    height: 60vh; /* Fixed height for hero */
+    overflow: hidden;
 }
 
 .image img {
     width: 100%;
-    height: auto;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.7); /* Darken image for text readability */
+}
+
+.image h1 {
+    position: absolute;
+    top: 40%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 3rem;
+    color: var(--white);
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+    text-align: center;
+    width: 90%;
+}
+
+.image p {
+    position: absolute;
+    top: 60%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    max-width: 800px;
+    padding: 20px;
+    font-size: 1.2rem;
+    color: var(--white);
+    text-align: center;
+    background-color: rgba(0, 0, 0, 0.6);
     border-radius: 10px;
+    backdrop-filter: blur(5px);
+}
+
+/* Sections */
+.sections-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    padding: 50px 5%;
+    flex-wrap: wrap;
 }
 
 .container {
     flex: 1;
-    margin: 20px;
-    padding: 20px;
-    border: 1px solid #ccc;
-    border-radius: 10px;
-    background-color: #f9f9f9;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-    transition: box-shadow 0.3s;
-}
-
-.container h2 {
-    margin-bottom: 20px;
-    text-align: center;
-    color: #355E3B;
-}
-
-.container p {
-    font-size: 16px;
-    line-height: 1.6;
-    color: #333;
+    min-width: 300px;
+    padding: 30px;
+    border: none;
+    border-radius: 15px;
+    background-color: var(--white);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s, box-shadow 0.3s;
 }
 
 .container:hover {
-    cursor: pointer;
-    box-shadow: 0 0 15px rgba(53, 94, 59, 0.5);
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(53, 94, 59, 0.2);
 }
 
-.sections-container {
-    display: flex;
-    justify-content: space-around;
-}
-
-@keyframes fadeIn {
-    from {
-        opacity: 0;
-    }
-
-    to {
-        opacity: 1;
-    }
-}
-
-.image p.fadeInUp {
-    animation: fadeInUp 1s ease forwards;
-}
-
-@keyframes fadeInUp {
-    from {
-        opacity: 0;
-        transform: translateY(50px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-/* Our Services section */
-.our-services {
+.container h2 {
+    color: var(--primary-color);
+    margin-bottom: 15px;
     text-align: center;
-    padding: 50px 0;
+}
+
+/* Services */
+.our-services {
+    background-color: var(--white);
+    padding: 60px 5%;
 }
 
 .our-services .box1 {
-    background-color: #f9f9f9;
-    padding: 30px;
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.our-services h2 {
+    color: var(--primary-color);
+    font-size: 2.5rem;
+    margin-bottom: 30px;
+}
+
+.our-services ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    list-style: none;
+}
+
+.our-services ul li {
+    background: #f9f9f9;
+    padding: 20px;
     border-radius: 10px;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    font-size: 1.1rem;
+    color: var(--primary-color);
+    font-weight: 500;
 }
 
-.our-services .box1 h2 {
-    color: #355E3B;
-    font-size: 28px;
-    margin-bottom: 20px;
-    text-transform: uppercase;
-}
-
-.our-services .box1 ul {
-    list-style-type: none;
-    padding: 0;
-}
-
-.our-services .box1 ul li {
-    margin-bottom: 15px;
-    font-size: 18px;
-    position: relative;
-    padding-left: 25px;
-}
-
-.our-services .box1 ul li:before {
-    content: "\2022";
-    color: #355E3B;
-    font-size: 12px;
-    position: absolute;
-    left: 0;
-    top: 50%;
-    transform: translateY(-50%);
-}
-
-/* Testimony section */
+/* Testimonies */
 .testimony {
-    width: 40%;
+    width: 100%;
+    padding: 60px 5%;
+    background-color: #f4f4f4;
+}
+
+.testimony h2 {
+    text-align: center;
+    color: var(--primary-color);
+    margin-bottom: 40px;
+}
+
+.testimony-container {
     display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: space-around;
-    padding: 50px 0;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
 }
 
 .testimony-card {
-    width: 40%;
-    margin-bottom: 20px;
-    background-color: #ffffff;
+    flex: 1;
+    min-width: 300px;
+    max-width: 400px;
+    background-color: var(--white);
     padding: 30px;
-    border-radius: 20px;
-    box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
-    transition: transform 0.3s ease;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    transition: transform 0.3s;
 }
 
 .testimony-card:hover {
@@ -262,57 +248,92 @@ body {
 }
 
 .testimony-card .name {
-    font-weight: bold;
-    margin-bottom: 10px;
-    color: #355E3B;
-    text-align: center;
+    color: var(--primary-color);
+    font-weight: 600;
+    font-size: 1.1rem;
+    margin-bottom: 15px;
 }
 
-.testimony-description {
-    font-size: 18px;
-    line-height: 1.8;
-    color: #333;
-    text-align: center;
-}
-
-.testimony h2 {
-    font-size: 36px;
-    color: #355E3B;
-    margin-bottom: 30px;
-    text-align: center;
-}
-
-
-
+/* Footer */
 footer {
-    background-color: #355E3B;
-    color: #fff;
-    padding: 20px;
-    text-align: center;
+    background-color: var(--primary-color);
+    color: var(--white);
+    padding: 40px 5%;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    width: 100%;
-    bottom: 0;
-}
-
-footer a {
-    color: #fff;
-    text-decoration: none;
-}
-
-footer p {
-    margin: 0;
+    flex-wrap: wrap;
+    gap: 20px;
 }
 
 .back-to-top {
-    background-color: #78c850;
-    color: black;
+    background-color: var(--secondary-color);
+    color: var(--white);
     padding: 10px 20px;
-    border-radius: 5px;
-    cursor: pointer;
+    border-radius: 25px;
+    text-decoration: none;
+    transition: background-color 0.3s;
 }
 
 .back-to-top:hover {
-    background-color: #3baf36;
+    background-color: var(--hover-color);
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.fadeInUp {
+    animation: fadeIn 1s ease forwards;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        padding: 15px;
+    }
+
+    .navbar .nav-buttons ul {
+        flex-direction: column;
+        align-items: center;
+        margin-top: 15px;
+        gap: 10px;
+    }
+
+    .navbar ul li {
+        width: 100%;
+        text-align: center;
+    }
+
+    .dropdown-list {
+        position: static;
+        box-shadow: none;
+        background-color: rgba(0,0,0,0.1);
+        display: none; /* Keep hidden by default, maybe toggle with JS for mobile */
+    }
+    
+    .navbar ul li:hover .dropdown-list {
+        display: block;
+    }
+
+    .image h1 {
+        font-size: 2rem;
+    }
+
+    .image p {
+        font-size: 1rem;
+        width: 95%;
+    }
+
+    .sections-container {
+        flex-direction: column;
+    }
+
+    footer {
+        flex-direction: column;
+        text-align: center;
+    }
 }
