@@ -57,9 +57,9 @@ To run this project locally, you will need a local server environment like XAMPP
 
 ```mermaid
 graph TD
-    User[User] -->|Access via Browser| Frontend[Frontend (HTML/CSS/JS)]
-    Frontend -->|HTTP Requests| Backend[Backend (PHP)]
-    Backend -->|SQL Queries| Database[(MySQL Database)]
+    User[User] -->|Access via Browser| Frontend["Frontend (HTML/CSS/JS)"]
+    Frontend -->|HTTP Requests| Backend["Backend (PHP)"]
+    Backend -->|SQL Queries| Database[("MySQL Database")]
     Backend -->|Response| Frontend
     Frontend -->|Display| User
 ```
